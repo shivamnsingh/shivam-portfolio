@@ -1,9 +1,16 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, Suspense } from "react";
+import dynamic from "next/dynamic";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import LiquidEther from "../LiquidEther/LiquidEther";
+
+// Lazy-load LiquidEther (heavy WebGL component) — loads after initial page shell renders
+const LiquidEther = dynamic(() => import("../LiquidEther/LiquidEther"), {
+  ssr: false,
+  loading: () => <div className="absolute inset-0" style={{ backgroundColor: "#000" }} />,
+});
 
 // Module-level constant so the array reference stays stable across renders
 // (otherwise LiquidEther's useEffect would tear down/rebuild WebGL each render).
@@ -233,28 +240,28 @@ const HeroSection = () => {
         {/* Back stroke (behind heading) */}
         <div className="hero-layer" data-depth="0.20" style={{ zIndex: 4 }}>
           <div id="hero-stroke-2" ref={stroke2Ref}>
-            <img src="/Svg_Stroke.png" alt="" draggable="false" />
+            <Image src="/Svg_Stroke.png" alt="" draggable="false" width={500} height={500} />
           </div>
         </div>
 
         {/* Heading text (deepest, moves least) */}
         <div className="hero-layer" data-depth="0.10" style={{ zIndex: 5 }}>
           <div id="hero-heading" ref={headingRef}>
-            <SplitChars text="ELFEKKY" />
+            <SplitChars text="SHIVAM" />
           </div>
         </div>
 
         {/* Portrait image (foreground, moves more) */}
         <div className="hero-layer" data-depth="0.50" style={{ zIndex: 10 }}>
           <div id="hero-img" ref={imgRef}>
-            <img src="/Portfolio_Img-4.png" alt="" draggable="false" />
+            <Image src="/Portfolio_Img-4.png" alt="Shivam portrait" draggable="false" width={400} height={500} />
           </div>
         </div>
 
         {/* Front stroke (top-most) */}
         <div className="hero-layer" data-depth="0.30" style={{ zIndex: 11 }}>
           <div id="hero-stroke-1" ref={stroke1Ref}>
-            <img src="/Svg_Stroke.png" alt="" draggable="false" />
+            <Image src="/Svg_Stroke.png" alt="" draggable="false" width={500} height={500} />
           </div>
         </div>
 

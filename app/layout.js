@@ -13,10 +13,30 @@ const inter = Inter({
 })
 
 export const metadata = {
-  title: 'ELFEKKY',
-  description: 'Personal portfolio',
+  title: 'Shivam | Data Scientist & Analyst',
+  description: 'Final-year B.Sc. Data Science student with experience in machine learning, Power BI, SQL, and predictive analytics.',
   icons: {
     icon: '/icon.png',
+  },
+  openGraph: {
+    title: 'Shivam | Data Scientist & Analyst',
+    description: 'Final-year B.Sc. Data Science student with experience in machine learning, Power BI, SQL, and predictive analytics.',
+    url: 'https://shivamnsingh.dev',
+    siteName: 'Shivam',
+    images: [
+      {
+        url: '/Portfolio_Img-4.png',
+        width: 1200,
+        height: 1200,
+        alt: 'Shivam',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Shivam | Data Scientist & Analyst',
+    description: 'Final-year B.Sc. Data Science student with experience in machine learning, Power BI, SQL, and predictive analytics.',
+    images: ['/Portfolio_Img-4.png'],
   },
 }
 

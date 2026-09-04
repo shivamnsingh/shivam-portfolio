@@ -1,6 +1,12 @@
 import Navbar from "@/components/Navbar/Navbar";
+import dynamic from "next/dynamic";
 import React from "react";
-import Scene from "@/components/About/Particles/Particles";
+
+// Lazy-load Particles/Scene (heavy Three.js Canvas component) — loads after initial page shell renders
+const Scene = dynamic(() => import("@/components/About/Particles/Particles"), {
+  ssr: false,
+  loading: () => <div className="w-screen h-screen bg-black" />,
+});
 
 const About = () => {
   return (

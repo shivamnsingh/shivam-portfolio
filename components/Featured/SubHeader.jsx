@@ -1,49 +1,53 @@
 import React from 'react'
 
-const SERVICES = [
+const SKILL_GROUPS = [
   {
-    title: 'Websites and App Development',
-    body:
-      'From idea to launch, full cycle development including frontend, backend, and deployment.',
+    title: 'Python & Data',
+    body: 'Python, Pandas, NumPy, Matplotlib, Seaborn',
   },
   {
-    title: 'AI Automation Systems',
-    body:
-      'Designing and integrating AI Automation to optimize workflows, reduce manual effort, and enhance system intelligence.',
+    title: 'SQL & Databases',
+    body: 'SQL, MySQL, PostgreSQL, Data Analysis',
   },
   {
-    title: 'UI/UX Design',
-    body:
-      'Minimal, clean, and user-focused interfaces aligned with modern standards.',
+    title: 'Machine Learning',
+    body: 'Scikit-learn, XGBoost, Random Forest, Logistic Regression, Decision Trees',
   },
   {
-    title: 'Brand Identity',
-    body:
-      'Creating complete visual identities that define and elevate digital products.',
+    title: 'ML Techniques',
+    body: 'Feature Engineering, Hyperparameter Tuning, Cross-Validation, Classification, Regression, K-Means',
+  },
+  {
+    title: 'Analytics & Statistics',
+    body: 'EDA, Statistical Analysis, Hypothesis Testing, Predictive Modeling, Data Cleaning',
+  },
+  {
+    title: 'BI & Tools',
+    body: 'Power BI, Excel, Git, GitHub, Jupyter, Google Colab, Docker',
   },
 ]
 
 const SubHeader = () => {
   return (
-    <div className='relative md:absolute md:top-1/5 left-0 md:left-1/2 w-full md:-translate-x-1/2 md:mt-40 z-10 flex flex-col md:items-start items-center px-5 md:px-0'>
-      <div className='w-full md:w-1/2 text-base md:text-2xl flex flex-col gap-3 md:gap-4 leading-relaxed md:leading-snug text-center md:text-left'>
+    <div className='relative md:absolute md:top-[72vh] left-0 md:left-1/2 w-full md:w-1/2 md:mt-0 z-10 flex flex-col md:items-start items-center px-5 md:px-0'>
+      <div className='w-full md:w-full text-base md:text-2xl flex flex-col gap-3 md:gap-4 leading-relaxed md:leading-snug text-center md:text-left'>
         <p>
-          Abdelrahman Elfekky is an AI Engineer and Data Analyst building real-world digital systems across web, mobile, and AI.
+          Final-year B.Sc. Data Science student (CGPA 9.0) with hands-on experience building end-to-end machine learning pipelines using Python, Scikit-learn, and XGBoost across crop recommendation, HR analytics, and environmental forecasting domains.
         </p>
         <p>
-          He integrates AI Automation into every product, engineering complete ecosystems instead of standalone tools.
+          Skilled in EDA, feature engineering, hyperparameter tuning, and SQL-based data analysis with Power BI. Looking for entry-level Data Scientist / Data Analyst roles.
         </p>
       </div>
 
-      <div className='about-inline-services w-full md:w-1/2 mt-8 md:mt-12 h-auto md:h-[36vh]'>
+      <div className='about-inline-services w-full md:w-full mt-8 md:mt-12 h-auto md:h-[36vh]'>
         <div className='about-inline-services__head'>
-          <span className='about-inline-services__label'>SERVICES</span>
+          <span className='about-inline-services__label'>SKILLS</span>
         </div>
         <div className='about-inline-services__grid'>
-          {SERVICES.map((service) => (
-            <article key={service.title} className='about-inline-services__item'>
-              <h4>{service.title}</h4>
-              <p>{service.body}</p>
+          {SKILL_GROUPS.map((group) => (
+            <article key={group.title} className='about-inline-services__item'>
+              <h4>{group.title}</h4>
+              <p>{group.body}</p>
             </article>
           ))}
         </div>

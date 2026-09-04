@@ -6,62 +6,47 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const PROJECTS = [
   {
-    name: "Population Analysis",
-    href: "https://github.com/AbdelruhmanAshraf/Population-Analysis",
+    name: "SmartCrop: Crop Recommendation System",
+    href: "https://github.com/shivamnsingh",
     kind: "GitHub",
   },
   {
-    name: "Titanic EDA",
-    href: "https://github.com/AbdelruhmanAshraf/Titanic-EDA",
+    name: "Attrition Predictor: HR Analytics Model",
+    href: "https://github.com/shivamnsingh",
     kind: "GitHub",
   },
   {
-    name: "Bank Decision Tree",
-    href: "https://github.com/AbdelruhmanAshraf/bank_decision_tree",
+    name: "WheresMyMoneyGoing: Personal Finance Analytics",
+    href: "https://github.com/shivamnsingh",
     kind: "GitHub",
   },
   {
-    name: "Screen Time Analysis",
-    href: "https://github.com/AbdelruhmanAshraf/screen-time-analysis",
+    name: "AQI Forecasting in India: Environmental ML Model",
+    href: "https://github.com/shivamnsingh",
     kind: "GitHub",
-  },
-  {
-    name: "Weather Forecasting Using Python",
-    href: "https://github.com/AbdelruhmanAshraf/weather-forecasting-using-python",
-    kind: "GitHub",
-  },
-  {
-    name: "Flower Recognition",
-    href: "https://github.com/AbdelruhmanAshraf/Flower-Recognition",
-    kind: "GitHub",
-  },
-  {
-    name: "Elgana Platform",
-    href: "https://elgana.fit/",
-    kind: "Live",
   },
 ];
 
 const VENTURES = [
   {
-    name: "Rokn Podcast",
-    role: "Founder",
-    href: null,
-    kind: "Maintenance",
+    name: "Data Science Portfolio",
+    role: "Personal Projects",
+    href: "https://github.com/shivamnsingh",
+    kind: "GitHub",
   },
   {
-    name: "Dietin",
-    role: "CTO & AI Backend Developer",
-    href: "https://dietin.pro",
-    kind: "Live",
+    name: "Analytics Case Studies",
+    role: "Power BI & SQL",
+    href: "https://github.com/shivamnsingh",
+    kind: "GitHub",
   },
   {
-    name: "Wagha INC",
-    role: "Co-Founder",
-    href: null,
-    kind: "Active",
+    name: "ML Practice Repository",
+    role: "Open Learning",
+    href: "https://github.com/shivamnsingh",
+    kind: "GitHub",
     note:
-      "Digital solutions for businesses, from concept to execution, including branding, development, and AI powered systems.",
+      "Hands-on machine learning experiments and notebook-driven analysis across forecasting and classification use cases.",
   },
 ];
 

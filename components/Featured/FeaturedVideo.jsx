@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import Image from "next/image";
-import featuredImage from "../../d7e3f658-ad2c-4625-a3eb-165e8d54403c.jpg";
+import featuredImage from "../../public/Portfolio_Img-4.png";
 
 const FeaturedVideo = ({refForward, ...props }) => {
   const ref = useRef(null);
@@ -27,12 +27,12 @@ const FeaturedVideo = ({refForward, ...props }) => {
       variants={variants}
       initial="initial"
       animate={progress > 0.5 ? "animate" : "initial"}
-      className="relative md:absolute mx-auto md:mx-0 mt-4 md:mt-0 md:top-[55vh] md:left-20 md:translate-x-0 md:translate-y-0 z-30 w-[82vw] md:w-[40vw] max-w-[22rem] md:max-w-[856px] aspect-[3/4] md:aspect-[856/1024] overflow-hidden rounded-3xl"
+      className="relative md:absolute mx-auto md:mx-0 mt-4 md:mt-0 md:top-[72vh] md:left-12 md:translate-x-0 md:translate-y-0 z-30 w-[82vw] md:w-[32vw] max-w-[22rem] md:max-w-[520px] aspect-[3/4] md:aspect-[856/1024] overflow-hidden rounded-3xl"
       {...props}
     >
       <Image
         src={featuredImage}
-        alt="Featured portrait"
+        alt="Shivam portrait"
         fill
         priority
         sizes="(max-width: 768px) 80vw, 40vw"

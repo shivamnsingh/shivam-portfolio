@@ -28,7 +28,7 @@ export default function Home() {
 
     console.clear();
     console.log(
-      "%cCREATED BY MTARIF.COM",
+      "%cCREATED BY SHIVAM",
       "background: #D9E6FF; color: #0f172a; font-size: 16px; font-weight: 800; padding: 10px 16px; border-radius: 10px; letter-spacing: 2px;"
     );
   }, []);
@@ -86,7 +86,9 @@ export default function Home() {
           ref={ref}
         >
           <Skiggle />
-          <Header />
+          <div className="relative z-0 md:absolute md:top-0 md:left-0 md:w-full md:pointer-events-none">
+            <Header />
+          </div>
           <FeaturedVideo refForward={ref} />
           <SubHeader />
         </div>
@@ -132,7 +134,7 @@ export default function Home() {
           </div>
           <Footer />
           <div className="absolute text-3xl font-bold text-center w-full h-full top-[40rem]">
-            made by mtarif
+            made by Shivam
           </div>
         </div> */}
       </div>

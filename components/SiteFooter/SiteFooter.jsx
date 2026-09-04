@@ -59,38 +59,21 @@ const SiteFooter = () => {
     <footer id="main-footer">
       <div className="footer-top">
         <div className="footer-brand">
-          <h1 className="f-logo">ELFEKKY</h1>
+          <h1 className="f-logo">SHIVAM</h1>
           <p className="f-desc">
-            Elfekky builds more than digital products. <br />
-            He builds systems that think.
+            Final-year B.Sc. Data Science student (CGPA 9.0) with hands-on experience building end-to-end machine learning pipelines using Python, Scikit-learn, and XGBoost across crop recommendation, HR analytics, and environmental forecasting domains.
           </p>
           <div className="f-socials">
             <a
-              href="https://www.instagram.com/elfekkyy/"
+              href="https://github.com/shivamnsingh"
               target="_blank"
               rel="noreferrer"
-              aria-label="Instagram"
+              aria-label="GitHub"
             >
-              <InstagramIcon />
+              <GithubIcon />
             </a>
             <a
-              href="https://www.tiktok.com/@elfekkyy"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="TikTok"
-            >
-              <TikTokIcon />
-            </a>
-            <a
-              href="https://www.youtube.com/@Elfekki"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="YouTube"
-            >
-              <YoutubeIcon />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/abdelruhamanelfekky/"
+              href="https://linkedin.com/in/shivamnsingh"
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
@@ -98,12 +81,28 @@ const SiteFooter = () => {
               <LinkedinIcon />
             </a>
             <a
-              href="https://github.com/AbdelruhmanAshraf"
+              href="https://github.com/shivamnsingh"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
             >
-              <GithubIcon />
+              <InstagramIcon />
+            </a>
+            <a
+              href="https://linkedin.com/in/shivamnsingh"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+            >
+              <TikTokIcon />
+            </a>
+            <a
+              href="https://github.com/shivamnsingh"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+            >
+              <YoutubeIcon />
             </a>
           </div>
         </div>
@@ -116,23 +115,23 @@ const SiteFooter = () => {
           </div>
           <div className="f-col">
             <h3>CONTACT</h3>
-            <a href="mailto:abdelruhamanelfekky@gmail.com">
-              abdelruhamanelfekky@gmail.com
+            <a href="mailto:singhshivam11230@gmail.com">
+              singhshivam11230@gmail.com
             </a>
             <a
-              href="https://wa.me/201080620024"
+              href="https://wa.me/918779681920"
               target="_blank"
               rel="noreferrer"
             >
-              WhatsApp: 010 8062 0024
+              WhatsApp: +91-8779681920
             </a>
-            <a href="tel:+201080620024">Phone: 010 8062 0024</a>
+            <a href="tel:+918779681920">Phone: +91-8779681920</a>
           </div>
         </div>
       </div>
       <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} Elfekky. All rights reserved.</p>
-        <p>created by mtarif.com</p>
+        <p>© {new Date().getFullYear()} Shivam. All rights reserved.</p>
+        <p>created by Shivam</p>
       </div>
     </footer>
   );

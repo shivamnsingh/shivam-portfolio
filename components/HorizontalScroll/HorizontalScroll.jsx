@@ -4,10 +4,10 @@ import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const TEXT = "I Help Business Owners Build their Personal Brands.";
+const TEXT = "i don't just train models. i validate them.";
 
 const HorizontalScroll = () => {
-  const wrapperRef = useRef(null);
+  const wrapperRef = useRef(null);``
   const stickyRef = useRef(null);
   const textRef = useRef(null);
 

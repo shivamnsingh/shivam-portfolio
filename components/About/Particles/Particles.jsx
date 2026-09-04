@@ -7,7 +7,7 @@ import { OrbitControls,  ScrollControls, useScroll } from "@react-three/drei";
 
 const Scene = () => {
   return (
-    <Canvas className="w-full h-full">
+    <Canvas className="w-full h-full" dpr={[1, 1.5]}>
       {/* <Particles /> */}
       <ScrollControls pages={2} damping={1} maxSpeed={1} >
         <Stars />

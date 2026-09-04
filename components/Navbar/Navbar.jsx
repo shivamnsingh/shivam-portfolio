@@ -10,8 +10,8 @@ import Link from "next/link";
 import MusicButton from "./MusicButton";
 
 // Shared contact targets — same as Menu/Contact/SiteFooter.
-const EMAIL = "abdelruhamanelfekky@gmail.com";
-const WHATSAPP_URL = "https://wa.me/201080620024";
+const EMAIL = "singhshivam11230@gmail.com";
+const WHATSAPP_URL = "https://wa.me/918779681920";
 
 // Smooth-scroll to an in-page section. Uses the global Lenis instance
 // exposed by SmoothScroll (window.__lenis) so mobile nav clicks feel
@@ -90,7 +90,7 @@ function Navbar() {
             className="tracking-wider font-semibold text-2xl cursor-pointer text-fg"
             style={{ letterSpacing: "-0.03em" }}
           >
-            ELFEKKY
+            SHIVAM
           </Link>
           <button
             type="button"
@@ -178,7 +178,7 @@ function Navbar() {
       <div className="fixed top-0 left-0 w-full px-6 lg:px-20 z-[100001] ">
         <div className="items-start justify-between hidden lg:flex pt-14 pb-10">
           <div className="tracking-wider font-AeonikMedium text-4xl">
-            <Link href="/" aria-label="Home"></Link>
+            <Link href="/" aria-label="Home">SHIVAM</Link>
           </div>
           <div className="hidden lg:flex items-center justify-around font-AeonikMedium">
             <Trail open={open} className="flex">
