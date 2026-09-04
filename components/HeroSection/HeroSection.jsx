@@ -254,7 +254,13 @@ const HeroSection = () => {
         {/* Portrait image (foreground, moves more) */}
         <div className="hero-layer" data-depth="0.50" style={{ zIndex: 10 }}>
           <div id="hero-img" ref={imgRef}>
-            <Image src="/Portfolio_Img-4.png" alt="Shivam portrait" draggable="false" width={400} height={500} />
+            <Image
+              src="/Portfolio_Img-4.png"
+              alt="Shivam portrait"
+              draggable="false"
+              fill
+              sizes="(max-width: 768px) 76vw, 42vw"
+            />
           </div>
         </div>
 
