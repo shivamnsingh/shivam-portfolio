@@ -46,8 +46,13 @@ const HeroSection = () => {
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    const isTouch =
+      window.matchMedia("(hover: none), (pointer: coarse)").matches ||
+      window.innerWidth < 1024;
     const previousBodyOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    if (!isTouch) {
+      document.body.style.overflow = "hidden";
+    }
 
     const headingChars = headingRef.current.querySelectorAll(".hero-char");
 
