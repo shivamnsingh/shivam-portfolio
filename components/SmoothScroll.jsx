@@ -18,7 +18,7 @@ const SmoothScroll = ({ children }) => {
     const lenis = new Lenis({
       duration: isTouch ? 1.0 : 1.5,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smooth: true,
+      smooth: !isTouch,
       // On touch devices, native scrolling feels best — disable Lenis touch
       // smoothing and let the browser handle inertial scrolling natively.
       smoothTouch: false,

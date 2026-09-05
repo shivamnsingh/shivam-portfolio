@@ -46,6 +46,7 @@ const HeroSection = () => {
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    const previousBodyOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const headingChars = headingRef.current.querySelectorAll(".hero-char");
@@ -202,7 +203,7 @@ const HeroSection = () => {
       }
       window.removeEventListener("touchstart", handleFirstGesture);
       window.removeEventListener("click", handleFirstGesture);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousBodyOverflow;
     };
   }, []);
 

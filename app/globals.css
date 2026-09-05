@@ -691,6 +691,12 @@ html {
   }
 }
 
+@media (min-width: 769px) {
+  #about {
+    height: 165vh !important;
+  }
+}
+
 @media (max-width: 480px) {
   .about-inline-services__label {
     font-size: 3vw;
