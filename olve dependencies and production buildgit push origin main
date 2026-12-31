@@ -1,0 +1,14 @@
+warning: in the working copy of 'app/opengraph-image.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+ app/opengraph-image.js                   |   4 [32m+[m[31m-[m
+ components/About/Particles/Particles.jsx |  12 [32m+[m[31m-[m
+ components/Character/Character.jsx       |  56 [32m+[m[31m--[m
+ components/Featured/Header.jsx           |   2 [32m+[m[31m-[m
+ components/FeaturedWork/FeaturedWork.jsx |   2 [32m+[m[31m-[m
+ components/Navbar/Description.jsx        |   4 [32m+[m[31m-[m
+ components/Navbar/LetsTalk.jsx           |   2 [32m+[m[31m-[m
+ components/Navbar/Menu.jsx               |  16 [32m+[m[31m-[m
+ package-lock.json                        | 809 [32m++++++++++++++++++++++++++++++[m[31m-[m
+ package.json                             |   6 [32m+[m[31m-[m
+ 10 files changed, 854 insertions(+), 59 deletions(-)

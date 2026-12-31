@@ -37,7 +37,7 @@ const FeaturedWork = () => {
       </div>
       <div className="relative grid grid-rows-3 grid-cols-1 lg:grid-cols-2 gap-8 perspective-1000 w-full h-auto transform-style-3d">
         {Array.from({ length: 6 }, (_, index) => (
-          <motion.div ref={ref} className={"flex items-center shadow-lg text-center justify-center w-[30rem] rounded-3xl h-[27rem] text-black text-6xl"} style={{ rotateX: velocityFactor }}>
+          <motion.div key={index} ref={ref} className={"flex items-center shadow-lg text-center justify-center w-[30rem] rounded-3xl h-[27rem] text-black text-6xl"} style={{ rotateX: velocityFactor }}>
             <Image src={`/textures/planet_${index + 1}.jpg`} alt={`Featured work project ${index + 1}`} width={300} height={270} className="w-full h-full object-cover rounded-3xl"/>
           </motion.div>
         ))}

@@ -4,8 +4,10 @@ import { site } from "@/data/site";
 export const alt = `${site.name} — ${site.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+// @vercel/og's Node asset-path handling produces invalid URLs on Windows.
+export const runtime = "edge";
 
-// Social sharing card, generated at build time.
+// Social sharing card, rendered on demand by the Edge runtime.
 export default function OpengraphImage() {
   return new ImageResponse(
     (

@@ -30,18 +30,18 @@ const scrollToSection = (id) => {
 
 const Menu = ({ open, onOutsideClick, onClose }) => {
   const ref = useRef();
-  const handleChildClick = (event) => {
-    if (ref.current && !ref.current.contains(event.target)) {
-      onOutsideClick(event);
-    }
-  };
-
   useEffect(() => {
+    const handleChildClick = (event) => {
+      if (ref.current && !ref.current.contains(event.target)) {
+        onOutsideClick(event);
+      }
+    };
+
     document.addEventListener("click", handleChildClick);
     return () => {
       document.removeEventListener("click", handleChildClick);
     };
-  }, []);
+  }, [onOutsideClick]);
 
   const [contents, contentsApi] = useSpring(() => ({
     from: { y: 100, opacity: 0, transform: "rotate(20deg)" },
@@ -73,7 +73,7 @@ const Menu = ({ open, onOutsideClick, onClose }) => {
       transform: open ? `rotate(0deg)` : `rotate(-20deg)`,
     });
 
-  }, [open]);
+  }, [open, contentsApi, newsApi]);
 
   // Every entry maps to a real section that already exists on the home
   // page. The site is single-page, so these never navigate — they smooth
