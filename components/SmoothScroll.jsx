@@ -2,54 +2,44 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
-import "lenis/dist/lenis.css";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const SmoothScroll = ({ children }) => {
+/**
+ * Smooth wheel scrolling with Lenis. Touch devices keep native scrolling,
+ * and users who prefer reduced motion get the browser default (no Lenis).
+ * In-page anchor links (#work, #about…) are animated by Lenis itself.
+ */
+export default function SmoothScroll() {
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const isTouch =
-      typeof window !== "undefined" &&
-      (window.matchMedia("(hover: none), (pointer: coarse)").matches ||
-        window.innerWidth < 1024);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduce.matches) return;
 
     const lenis = new Lenis({
-      duration: isTouch ? 1.0 : 1.5,
+      duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smooth: !isTouch,
-      // On touch devices, native scrolling feels best — disable Lenis touch
-      // smoothing and let the browser handle inertial scrolling natively.
-      smoothTouch: false,
-      touchMultiplier: isTouch ? 1.5 : 0.25,
+      anchors: { offset: 0 },
+      autoRaf: true,
     });
-
-    // Expose the active Lenis instance globally so other components (e.g. the
-    // navbar menu) can request smooth scroll-to-section animations through
-    // the same engine that's already running. Falling back to native
-    // window.scrollTo would fight Lenis and feel jumpy.
-    if (typeof window !== "undefined") {
-      window.__lenis = lenis;
-    }
-
-    lenis.on("scroll", ScrollTrigger.update);
-
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
-
-    gsap.ticker.lagSmoothing(0);
+    window.__lenis = lenis;
 
     return () => {
       lenis.destroy();
-      if (typeof window !== "undefined" && window.__lenis === lenis) {
-        delete window.__lenis;
-      }
+      if (window.__lenis === lenis) delete window.__lenis;
     };
   }, []);
 
-  return children;
-};
+  return null;
+}
 
-export default SmoothScroll;
+/** Scroll helper shared by the navbar: uses Lenis when present. */
+export function scrollToHash(hash) {
+  const el = hash === "#top" ? 0 : document.querySelector(hash);
+  if (el === null) return;
+  if (window.__lenis) {
+    window.__lenis.scrollTo(el, { offset: 0 });
+  } else if (el === 0) {
+    window.scrollTo({ top: 0 });
+  } else {
+    el.scrollIntoView();
+  }
+  history.replaceState(null, "", hash === "#top" ? location.pathname : hash);
+}

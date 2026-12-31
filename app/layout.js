@@ -1,70 +1,86 @@
-import { Inter } from 'next/font/google'
-import './globals.css'
+import localFont from "next/font/local";
+import "./globals.css";
+import { site } from "@/data/site";
 
-// Inter is the single typeface used everywhere on the site. Loading it through
-// next/font exposes a CSS variable (`--font-inter`) we can reference from any
-// global CSS rule, while `inter.className` applies it as the default font on
-// the body so every component inherits it automatically.
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-})
+// Fonts are self-hosted (OFL-licensed files in app/fonts) and served through
+// next/font, so they are preloaded, subset to Latin and never block render.
+const inter = localFont({
+  src: "./fonts/inter-latin-var.woff2",
+  variable: "--font-sans",
+  weight: "100 900",
+  display: "swap",
+});
+
+const serif = localFont({
+  // Only the italic is used (for editorial emphasis), so only it is loaded.
+  src: [{ path: "./fonts/instrument-serif-italic.woff2", weight: "400", style: "italic" }],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const title = `${site.name} — Data Scientist · ML & LLM Applications`;
 
 export const metadata = {
-  title: 'Shivam | Data Scientist & Analyst',
-  description: 'Final-year B.Sc. Data Science student with experience in machine learning, Power BI, SQL, and predictive analytics.',
-  icons: {
-    icon: '/icon.png',
-  },
+  metadataBase: new URL(site.url),
+  title,
+  description: site.description,
+  alternates: { canonical: "/" },
+  icons: { icon: "/icon.png" },
   openGraph: {
-    title: 'Shivam | Data Scientist & Analyst',
-    description: 'Final-year B.Sc. Data Science student with experience in machine learning, Power BI, SQL, and predictive analytics.',
-    url: 'https://shivamnsingh.dev',
-    siteName: 'Shivam',
-    images: [
-      {
-        url: '/Portfolio_Img-4.png',
-        width: 1200,
-        height: 1200,
-        alt: 'Shivam',
-      },
-    ],
+    title,
+    description: site.description,
+    url: "/",
+    siteName: site.name,
+    type: "website",
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Shivam | Data Scientist & Analyst',
-    description: 'Final-year B.Sc. Data Science student with experience in machine learning, Power BI, SQL, and predictive analytics.',
-    images: ['/Portfolio_Img-4.png'],
+    card: "summary_large_image",
+    title,
+    description: site.description,
   },
-}
+};
 
-// Tiny script that runs synchronously before the body paints. It reads the
-// theme the user previously picked from localStorage and applies the
-// corresponding `data-theme` attribute on the <html> element. Without this,
-// the page would flash the default light theme for one frame on every reload
-// when the user is using dark mode. Default is light when nothing is saved.
-const themeBootstrap = `
-(function () {
-  try {
-    var saved = localStorage.getItem('theme');
-    var theme = saved === 'dark' ? 'dark' : 'light';
-    document.documentElement.dataset.theme = theme;
-  } catch (e) {
-    document.documentElement.dataset.theme = 'light';
-  }
-})();
-`;
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F6F5F1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0C0C0D" },
+  ],
+};
+
+// Runs before first paint: applies the saved theme (or the system preference
+// when nothing is saved) so there is no light/dark flash, and adds a `js`
+// class so scroll-reveal styles only apply when JavaScript is running.
+const bootstrap = `(function(){var d=document.documentElement;d.classList.add('js');try{var s=localStorage.getItem('theme');d.dataset.theme=s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){d.dataset.theme='light';}})();`;
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  url: site.url,
+  email: `mailto:${site.email}`,
+  sameAs: [site.socials.github, site.socials.linkedin],
+  knowsAbout: site.disciplines,
+};
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={inter.variable} data-theme="light">
+    <html
+      lang="en"
+      className={`${inter.variable} ${serif.variable}`}
+      data-theme="light"
+      suppressHydrationWarning
+    >
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
+        <script dangerouslySetInnerHTML={{ __html: bootstrap }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
       </head>
-      <body className={inter.className}>{children}</body>
+      <body>{children}</body>
     </html>
-  )
+  );
 }
