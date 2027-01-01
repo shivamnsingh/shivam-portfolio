@@ -1,6 +1,7 @@
 import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/data/site";
+import NekoPet from "@/components/NekoPet";
 
 // Fonts are self-hosted (OFL-licensed files in app/fonts) and served through
 // next/font, so they are preloaded, subset to Latin and never block render.
@@ -79,7 +80,10 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <NekoPet />
+      </body>
     </html>
   );
 }

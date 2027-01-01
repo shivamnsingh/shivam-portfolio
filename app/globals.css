@@ -93,6 +93,11 @@
   }
 }
 
+/* Keep the pixel pet above page content but below navigation and menus. */
+.neko {
+  z-index: 30 !important;
+}
+
 /* Lenis — required base styles */
 html.lenis,
 html.lenis body {

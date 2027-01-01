@@ -9,8 +9,8 @@ import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import RevealObserver from "@/components/RevealObserver";
 
-// Server component: only the interactive pieces (navbar, particles, project
-// tilt, statement, smooth scroll, reveal observer) ship JavaScript.
+// Server component: only interactive behavior (navbar, particles, project
+// tilt, statement, smooth scroll, reveal observer, Neko) ships JavaScript.
 export default function Home() {
   return (
     <>
