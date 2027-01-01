@@ -25,7 +25,11 @@ export const metadata = {
   title,
   description: site.description,
   alternates: { canonical: "/" },
-  icons: { icon: "/icon.png" },
+  icons: {
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
+  },
   openGraph: {
     title,
     description: site.description,

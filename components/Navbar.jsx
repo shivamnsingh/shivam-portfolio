@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { navItems, site } from "@/data/site";
 import ThemeToggle from "./ThemeToggle";
@@ -123,9 +124,13 @@ export default function Navbar() {
             className="group -ml-2 flex min-h-11 items-center gap-2 px-2 text-[1.125rem] font-semibold tracking-[-0.03em]"
             aria-label={`${site.name} — back to top`}
           >
-            <span
+            <Image
+              src="/logo-icon.png"
+              alt=""
               aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-accent transition-transform duration-500 ease-out-expo group-hover:scale-150"
+              width={28}
+              height={28}
+              className="h-7 w-7 rounded-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-110"
             />
             {site.name}
           </a>

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { skillGroups } from "@/data/projects";
-import portrait from "@/public/Portfolio_Img-4.png";
+import portrait from "@/public/shivam-photo.png";
 
 export default function About() {
   return (
@@ -14,7 +14,7 @@ export default function About() {
           >
             <Image
               src={portrait}
-              alt="Silhouette portrait of Shivam in profile"
+              alt="Portrait of Shivam"
               sizes="(min-width: 768px) 320px, 80vw"
               quality={90}
               placeholder="blur"

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { site } from "@/data/site";
-import portrait from "@/public/Portfolio_Img-4.png";
+import portrait from "@/public/shivam-cartoon.png";
 import ParticleField from "./ParticleField";
 import HeroMotion from "./HeroMotion";
 
@@ -39,7 +39,7 @@ export default function Hero() {
 
       {/* Portrait — foreground, moves most */}
       <div className="hero-layer" data-depth="0.5" style={{ zIndex: 10 }}>
-        <div className="hero-portrait">
+        <div className="hero-portrait hero-portrait--cartoon">
           <Image
             src={portrait}
             alt="Silhouette portrait of Shivam"
